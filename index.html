@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEMO</title>
+<title>تلاوة القرآن - MEMO</title>
 <style>
-body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
-img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #a855f7}
-a{display:block;background:#1a1a1a;color:#fff;text-decoration:none;padding:15px;border-radius:12px;margin:10px auto;max-width:350px;border:1px solid #333}
-.quran{background:#a855f7 !important}
+body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:15px}
+h1{font-size:28px;margin:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:900px;margin:20px auto}
+.card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px}
+.card h3{margin:0 0 10px}
+button{background:#a855f7;color:#fff;border:none;padding:8px;border-radius:8px;width:100%;margin-top:5px;cursor:pointer}
+a{color:#fff;text-decoration:none;display:block;background:#333;padding:8px;border-radius:8px;margin-top:5px}
+audio{width:90%;max-width:500px}
+#search{width:90%;max-width:400px;padding:12px;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #333;font-size:16px}
 </style>
 </head>
 <body>
@@ -21,25 +26,15 @@ a{display:block;background:#1a1a1a;color:#fff;text-decoration:none;padding:15px;
   <p id="err" style="color:red;display:none">الباسورد غلط</p>
 </div>
 
-<img src="memo.jpg" onerror="this.src='https://via.placeholder.com/120'">
-<h1>MEMO</h1>
-<p>صفحتي الرسمية</p>
+<h1>📖 تلاوة القرآن الكريم</h1>
+<p style="color:#aaa">بصوت MEMO - 604 صفحة</p>
 
-<a class="quran" href="quran.html">📖 تلاوات القرآن بصوتي</a>
-<a href="https://tiktok.com/@booodyy315">تيك توك</a>
-<a href="https://instagram.com/booodyy315">انستجرام</a>
-<a href="https://wa.me/201000000000">واتساب</a>
+<audio id="player" controls></audio>
+<br><br>
+<input id="search" placeholder="اكتب رقم الصفحة... مثلا 120" oninput="filter()">
+
+<div class="grid" id="grid"></div>
 
 <script>
 function checkPass(){
-  let p = document.getElementById('pass').value.trim();
-  if(p === "17/11/2025"){
-    localStorage.setItem('memo_ok','yes');
-    document.getElementById('lock').style.display = 'none';
-  } else { document.getElementById('err').style.display = 'block'; }
-}
-if(localStorage.getItem('memo_ok')==='yes'){ document.getElementById('lock').style.display='none'; }
-document.getElementById('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPass(); });
-</script>
-</body>
-</html>
+  let p = document.getElementById('pass
