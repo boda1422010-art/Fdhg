@@ -3,30 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEMO - كل لينكاتي</title>
+<title>MEMO</title>
 <style>
-body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:30px;margin:0}
-img.profile{width:140px;height:140px;border-radius:50%;border:3px solid #a855f7;object-fit:cover}
-h1{margin:15px 0 5px}
-p{color:#aaa}
-a{display:block;background:#1a1a1a;color:#fff;text-decoration:none;padding:15px;margin:12px auto;max-width:350px;border-radius:12px;border:1px solid #333}
-a:hover{background:#a855f7}
-.qr{margin-top:25px;background:#fff;padding:10px;display:inline-block;border-radius:12px}
-.qr img{width:150px;height:150px;border:none;border-radius:0}
+body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
+img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #a855f7}
+a{display:block;background:#1a1a1a;color:#fff;text-decoration:none;padding:15px;border-radius:12px;margin:10px auto;max-width:350px;border:1px solid #333}
+.quran{background:#a855f7 !important}
 </style>
 </head>
 <body>
-<img class="profile" src="memo.jpg" alt="MEMO">
-<h1>MEMO</h1>
-<p>لينك واحد = كل حاجة عني</p>
-<a href="https://www.tiktok.com/@mohamed33829" target="_blank">🎵 تيك توك</a>
-<a href="https://www.instagram.com/mo_alkaref?utm_source=qr" target="_blank">📸 انستجرام</a>
-<a href="https://www.facebook.com/profile.php?id=61555738062796" target="_blank">📘 فيس بوك</a>
-<a href="https://wa.me/201283987645?text=قولي+عايز+اي" target="_blank">💬 واتساب</a>
-<a href="https://t.me/MO_ALKAREF" target="_blank">✈️ تليجرام</a>
-<div class="qr">
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://t.me/MO_ALKAREF">
+
+<div id="lock" style="position:fixed;inset:0;background:#0a0a0a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px">
+  <h1>🔒 MEMO</h1>
+  <p style="color:#aaa">اكتب الباسورد عشان تدخل</p>
+  <input id="pass" type="text" placeholder="اكتب الباسورد" style="padding:12px;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #333;text-align:center;width:250px">
+  <button onclick="checkPass()" style="margin-top:12px;background:#a855f7;color:#fff;border:none;padding:12px 30px;border-radius:10px;cursor:pointer">دخول</button>
+  <p id="err" style="color:red;display:none">الباسورد غلط</p>
 </div>
-<p style="font-size:12px;margin-top:10px">امسح الـ QR للوصول لكل لينكاتي</p>
+
+<img src="memo.jpg" onerror="this.src='https://via.placeholder.com/120'">
+<h1>MEMO</h1>
+<p>صفحتي الرسمية</p>
+
+<a class="quran" href="quran.html">📖 تلاوات القرآن بصوتي</a>
+<a href="https://tiktok.com/@booodyy315">تيك توك</a>
+<a href="https://instagram.com/booodyy315">انستجرام</a>
+<a href="https://wa.me/201000000000">واتساب</a>
+
+<script>
+function checkPass(){
+  let p = document.getElementById('pass').value.trim();
+  if(p === "17/11/2025"){
+    localStorage.setItem('memo_ok','yes');
+    document.getElementById('lock').style.display = 'none';
+  } else { document.getElementById('err').style.display = 'block'; }
+}
+if(localStorage.getItem('memo_ok')==='yes'){ document.getElementById('lock').style.display='none'; }
+document.getElementById('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPass(); });
+</script>
 </body>
 </html>
