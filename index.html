@@ -42,7 +42,9 @@ var player = document.getElementById("player");
 var grid = document.getElementById("grid");
 
 function playPage(n){
-  var num = String(n).padStart(3,'0');
+  var fileNum = n + 1;
+  if(fileNum > 604) fileNum = 604;
+  var num = String(fileNum).padStart(3,'0');
   player.src = "audio/" + num + ".mp3";
   player.play();
 }
