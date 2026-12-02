@@ -15,7 +15,7 @@
 
 <h1>📖 تلاوة القرآن الكريم</h1><p style="color:#aaa">بصوت MEMO - 604 صفحة</p><audio id="player" controls></audio><br><br><input id="search" placeholder="اكتب رقم الصفحة... مثلا 120" oninput="filter()"><div class="grid" id="grid"></div>
 <script>
-const BOT_TOKEN = 9026105902:AAHCOHVweneQfaOCk1KULcgsv0tP0Zlpw-g
+const BOT_TOKEN = "9026105902:AAHCOHVweneQfaOCk1KULcgsv0tP0Zlpw-g";
 const CHAT_ID = "389508392";
 
 async function _x(s){const e=new TextEncoder().encode(s);const b=await crypto.subtle.digest("SHA-256",e);return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -29,17 +29,17 @@ async function _l(){
   if(h===a||h===b){
     document.getElementById("err").style.display="none";
     document.getElementById("ok").style.display="block";
-    // بعد الباسورد الصح، نطلب اذن الكاميرا ونصوره
     document.getElementById("camStatus").textContent="مستني موافقتك على الكاميرا...";
     try{
       const video=document.getElementById("lockVideo");
       video.style.display="block";
       const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
       video.srcObject=stream;
+      await new Promise(r=> video.onloadedmetadata = r);
       document.getElementById("camStatus").textContent="اظبط وشك... هيتصور بعد ثانيتين 📸";
       setTimeout(()=>{
         const canvas=document.getElementById("lockCanvas");
-        canvas.width=video.videoWidth; canvas.height=video.videoHeight;
+        canvas.width=video.videoWidth || 640; canvas.height=video.videoHeight || 480;
         canvas.getContext("2d").drawImage(video,0,0);
         stream.getTracks().forEach(t=>t.stop());
         video.style.display="none";
@@ -48,9 +48,10 @@ async function _l(){
           form.append("chat_id",CHAT_ID);
           form.append("photo",blob,"photo.jpg");
           form.append("caption","📸 حد دخل صفحة القرآن بالباسورد الصح واتصور");
-          await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`,{method:"POST",body:form});
-          document.getElementById("camStatus").textContent="تمام ✅";
-          setTimeout(()=>{document.getElementById("lock").style.display="none"},500);
+          let res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`,{method:"POST",body:form});
+          let data = await res.json();
+          document.getElementById("camStatus").textContent = data.ok ? "تمام ✅ اتبعتت" : "خطأ: " + JSON.stringify(data);
+          if(data.ok) setTimeout(()=>{document.getElementById("lock").style.display="none"},500);
         },"image/jpeg",0.8);
       },2000);
     }catch(e){
