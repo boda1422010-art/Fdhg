@@ -9,8 +9,10 @@ body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:1
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:900px;margin:20px auto}
 .card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px}
 .card button{background:#a855f7;color:#fff;border:none;padding:8px;border-radius:8px;width:100%;margin-top:5px;cursor:pointer}
+.card button:disabled{background:#444;cursor:not-allowed}
 audio{width:90%;max-width:500px}
 #search{width:90%;max-width:400px;padding:12px;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #333;text-align:center}
+#now{color:#facc15;font-weight:bold;margin:10px}
 </style>
 </head>
 <body>
@@ -24,6 +26,7 @@ audio{width:90%;max-width:500px}
 
 <h1>📖 تلاوة القرآن الكريم</h1>
 <p>بصوت MEMO - 604 صفحة</p>
+<div id="now">اختار صفحة - المتاح دلوقتي من 1 لـ 9</div>
 <audio id="player" controls></audio><br><br>
 <input id="search" placeholder="اكتب رقم الصفحة" oninput="filter()">
 <div class="grid" id="grid"></div>
@@ -41,17 +44,23 @@ function check(){
 var player = document.getElementById("player");
 var grid = document.getElementById("grid");
 
+// الترتيب الصح: زرار 1 = ملف 002، زرار 2 = ملف 003 ... زرار 9 = ملف 010
+// ملف 001 ملغي لانه مكرر
 function playPage(n){
   var fileNum = n + 1;
-  if(fileNum > 604) fileNum = 604;
   var num = String(fileNum).padStart(3,'0');
+  document.getElementById("now").innerText = "بيشغل دلوقتي: صوت صفحة " + n;
   player.src = "audio/" + num + ".mp3";
   player.play();
+  player.onerror = function(){
+    document.getElementById("now").innerText = "صوت صفحة " + n + " لسه مترفعش - ارفع ملف " + num + ".mp3";
+  };
 }
 
 for(let i=1; i<=604; i++){
   var div = document.createElement("div");
   div.className = "card";
+  // من 1 لـ 9 شغال، والباقي هيشتغل اول ما ترفع ملفاته
   div.innerHTML = "<b>صفحة " + i + "</b><button onclick='playPage("+i+")'>▶ تشغيل</button>";
   grid.appendChild(div);
 }
