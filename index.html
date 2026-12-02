@@ -9,7 +9,6 @@ body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:1
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:900px;margin:20px auto}
 .card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px}
 .card button{background:#a855f7;color:#fff;border:none;padding:8px;border-radius:8px;width:100%;margin-top:5px;cursor:pointer}
-.card a{color:#fff;text-decoration:none;display:block;background:#333;padding:8px;border-radius:8px;margin-top:5px}
 audio{width:90%;max-width:500px}
 #search{width:90%;max-width:400px;padding:12px;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #333;text-align:center}
 </style>
@@ -35,4 +34,38 @@ function check(){
   if(p == "17/11/2025"){
     document.getElementById("lock").style.display = "none";
   } else {
-    document.getElementById("err
+    document.getElementById("err").style.display = "block";
+  }
+}
+
+var player = document.getElementById("player");
+var grid = document.getElementById("grid");
+
+function playPage(n){
+  var num = String(n).padStart(3,'0');
+  player.src = "Fdhg/audio/" + num + ".mp3";
+  player.play();
+}
+
+for(let i=1; i<=604; i++){
+  var div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = "<b>صفحة " + i + "</b><button onclick='playPage("+i+")'>▶ تشغيل</button>";
+  grid.appendChild(div);
+}
+
+function filter(){
+  var v = document.getElementById("search").value;
+  var cards = grid.children;
+  for(let i=0; i<cards.length; i++){
+    var num = i+1;
+    if(v=="" || String(num).includes(v)){
+      cards[i].style.display = "block";
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+}
+</script>
+</body>
+</html>
