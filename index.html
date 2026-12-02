@@ -6,28 +6,35 @@
 <title>MEMO - القرآن الكريم</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0f0c07;color:#f5e6b8;font-family:Arial;text-align:center;padding:0}
-header{background:linear-gradient(180deg,#1a1408,#0f0c07);padding:30px 15px 20px;border-bottom:2px solid #d4af37}
+body{margin:0;background:#0f0c07;color:#f5e6b8;font-family:Arial;text-align:center}
+header{background:linear-gradient(180deg,#1a1408,#0f0c07);padding:28px 15px 18px;border-bottom:2px solid #d4af37}
 header h1{color:#f5d76e;font-size:32px;margin:0;text-shadow:0 0 20px #d4af37}
 header p{color:#c9a94a;margin:5px 0 0}
 .tabs{display:flex;gap:10px;justify-content:center;padding:15px;background:#0f0c07;position:sticky;top:0;z-index:10}
-.tab{background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:16px;font-weight:bold}
+.tab{background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;padding:12px 18px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:bold}
 .tab.active{background:#d4af37;color:#1a1408;box-shadow:0 0 15px #d4af37}
 .wrap{max-width:900px;margin:0 auto;padding:15px}
-#now{color:#f5d76e;font-weight:bold;margin:15px 0}
-audio{width:100%;max-width:500px;filter:sepia(0.5)}
-#search{width:100%;max-width:400px;padding:13px;border-radius:12px;background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;text-align:center;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
-.card{background:linear-gradient(180deg,#1e180e,#14100a);border:1px solid #d4af37;border-radius:16px;padding:14px;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
-.card b{color:#f5d76e;font-size:18px}
-.card button{border:none;padding:9px;border-radius:10px;width:100%;margin-top:8px;cursor:pointer;font-weight:bold}
-.btn-play{background:#d4af37;color:#1a1408}
-.btn-fav{background:#2a220e;color:#f5d76e;border:1px solid #d4af37 !important}
 .section{display:none}
 .section.active{display:block}
+.mushaf{background:#fdf8e7;color:#1a1408;border:3px solid #d4af37;border-radius:18px;padding:20px;min-height:400px;box-shadow:0 0 30px rgba(212,175,55,0.3);text-align:center}
+.mushaf-top{display:flex;justify-content:space-between;align-items:center;color:#8a6d1a;font-weight:bold;border-bottom:1px solid #d4af37;padding-bottom:10px;margin-bottom:15px}
+.mushaf-text{font-size:26px;line-height:2.1;font-family:"Amiri",serif;direction:rtl}
+.ayah-num{display:inline-block;background:#d4af37;color:#1a1408;border-radius:50%;width:32px;height:32px;line-height:32px;font-size:14px;margin:0 4px}
+.controls{display:flex;gap:10px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.controls button,.controls input{background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;padding:12px 18px;border-radius:12px;font-size:16px}
+.controls button{background:#d4af37;color:#1a1408;font-weight:bold;cursor:pointer}
+audio{width:100%;max-width:500px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.card{background:linear-gradient(180deg,#1e180e,#14100a);border:1px solid #d4af37;border-radius:16px;padding:14px}
+.card b{color:#f5d76e}
+.card button{border:none;padding:9px;border-radius:10px;width:100%;margin-top:8px;cursor:pointer;font-weight:bold}
+.btn-play{background:#d4af37;color:#1a1408}
+.btn-fav{background:#2a220e;color:#f5e6b8;border:1px solid #d4af37 !important}
+#search,#search2{width:100%;max-width:400px;padding:13px;border-radius:12px;background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;text-align:center}
 .box{background:#1a1408;border:1px solid #d4af37;border-radius:16px;padding:20px;margin:15px 0}
 .box h2{color:#f5d76e;margin:0 0 10px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -52,46 +59,51 @@ audio{width:100%;max-width:500px;filter:sepia(0.5)}
 
 <div class="wrap">
 
-<!-- القران الكريم -->
+<!-- القران الكريم - مصحف مكتوب + صوت -->
 <div id="quran" class="section active">
-<div id="now">اختار صفحة</div>
-<input id="search" placeholder="اكتب رقم الصفحة - مثلا 9" oninput="filter()">
-<div class="grid" id="grid"></div>
+<div class="controls">
+<button onclick="prevPage()">◀ اللي قبلها</button>
+<input id="pageInput" type="number" value="1" min="1" max="604" style="width:90px;text-align:center" onchange="goPage(this.value)">
+<button onclick="nextPage()">اللي بعدها ▶</button>
+</div>
+
+<div class="mushaf">
+<div class="mushaf-top"><span>سورة <span id="surahName">الفاتحة</span></span><span>صفحة <span id="pageNum">1</span></span><span>الجزء <span id="juzNum">1</span></span></div>
+<div id="mushafText" class="mushaf-text">جارِ تحميل صفحة المصحف...</div>
+<div style="margin-top:15px;color:#8a6d1a">۞ صدق الله العظيم ۞</div>
+</div>
+
+<div class="box">
+<h2>🎧 صوت نفس الصفحة</h2>
+<div id="now" style="color:#f5d76e;font-weight:bold">صفحة 1</div>
+<audio id="player" controls></audio><br>
+<button onclick="playPage(currentPage)" style="background:#d4af37;color:#1a1408;border:none;padding:12px 30px;border-radius:12px;font-weight:bold;margin-top:10px;cursor:pointer">▶ تشغيل صوت الصفحة دي</button>
+<button onclick="toggleFav(currentPage,this)" style="background:#2a220e;color:#f5e6b8;border:1px solid #d4af37;padding:12px 20px;border-radius:12px;margin-top:10px;cursor:pointer">☆ حفظ الصفحة</button>
+</div>
 </div>
 
 <!-- الصوتيات -->
 <div id="audio" class="section">
-<div class="box">
-<h2>🎧 الصوتيات</h2>
-<p>اسمع أي صفحة من هنا</p>
-<div id="now2" style="color:#f5d76e;font-weight:bold;margin:10px">اختار صفحة من تحت</div>
-<audio id="player" controls></audio>
-<br><br>
-<input id="search2" placeholder="اكتب رقم الصفحة" oninput="filter2()" style="width:100%;max-width:400px;padding:13px;border-radius:12px;background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;text-align:center">
-</div>
-<div class="grid" id="grid2"></div>
+<div class="box"><h2>🎧 الصوتيات</h2><p>كل الصوتيات - 1 = 1 و 2 = 2</p><div id="now2" style="color:#f5d76e;font-weight:bold">اختار صفحة</div></div>
+<input id="search" placeholder="اكتب رقم الصفحة" oninput="filter()">
+<div class="grid" id="grid"></div>
 </div>
 
 <!-- المحفوظات -->
 <div id="saved" class="section">
-<div class="box">
-<h2>⭐ المحفوظات</h2>
-<p>الصفحات اللي حفظتها بالنجمة هتظهر هنا</p>
-<p style="color:#c9a94a;font-size:14px">دوس ⭐ على أي صفحة عشان تحفظها</p>
-</div>
+<div class="box"><h2>⭐ المحفوظات</h2><p>الصفحات اللي حفظتها</p></div>
 <div class="grid" id="savedGrid"></div>
-<div id="emptySaved" style="color:#c9a94a;padding:30px">لسه محفظتش حاجة - دوس ⭐ على أي صفحة</div>
+<div id="emptySaved" style="color:#c9a94a;padding:30px">لسه محفظتش حاجة</div>
 </div>
 
 </div>
 
 <script>
 function check(){
-  var p = document.getElementById("pass").value.trim();
-  if(p == "17/11/2025"){ document.getElementById("lock").style.display = "none"; }
-  else { document.getElementById("err").style.display = "block"; }
+  var p=document.getElementById("pass").value.trim();
+  if(p=="17/11/2025") document.getElementById("lock").style.display="none";
+  else document.getElementById("err").style.display="block";
 }
-
 function showTab(id,btn){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -100,69 +112,94 @@ function showTab(id,btn){
   if(id=='saved') renderSaved();
 }
 
-var player = document.getElementById("player");
-var grid = document.getElementById("grid");
-var grid2 = document.getElementById("grid2");
-var saved = JSON.parse(localStorage.getItem('memo_saved')||'[]');
+var player=document.getElementById("player");
+var currentPage=1;
+var saved=JSON.parse(localStorage.getItem('memo_saved')||'[]');
+
+// تحميل نص المصحف من API - زي المصحف بالظبط
+async function loadMushaf(page){
+  currentPage=parseInt(page);
+  if(currentPage<1) currentPage=1;
+  if(currentPage>604) currentPage=604;
+  document.getElementById("pageNum").innerText=currentPage;
+  document.getElementById("pageInput").value=currentPage;
+  document.getElementById("mushafText").innerHTML="جارِ تحميل صفحة المصحف...";
+  try{
+    var res=await fetch("https://api.alquran.cloud/v1/page/"+currentPage+"/quran-uthmani");
+    var data=await res.json();
+    var ayahs=data.data.ayahs;
+    var html="";
+    var surahName=ayahs[0].surah.name;
+    // لو اول صفحة فيها فاتحة
+    document.getElementById("surahName").innerText=surahName;
+    document.getElementById("juzNum").innerText=ayahs[0].juz;
+    ayahs.forEach(a=>{
+      // لو بداية سورة جديدة غير الفاتحة والتوبة، حط بسملة
+      if(a.numberInSurah==1 && a.surah.number!=1 && a.surah.number!=9){
+        html+="<div style='color:#8a6d1a;font-size:22px;margin:10px 0'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>";
+      }
+      html+=a.text+" <span class='ayah-num'>"+a.numberInSurah+"</span> ";
+    });
+    document.getElementById("mushafText").innerHTML=html;
+    document.getElementById("now").innerText="صفحة "+currentPage+" - "+surahName;
+  }catch(e){
+    document.getElementById("mushafText").innerHTML="مش قادر يجيب نص المصحف، اتأكد ان النت شغال، بس الصوت شغال عادي من تحت";
+  }
+}
 
 function playPage(n){
-  var num = String(n).padStart(3,'0');
-  document.getElementById("now").innerText = "بيشغل دلوقتي: صفحة " + n + " - ملف " + num;
-  document.getElementById("now2").innerText = "بيشغل دلوقتي: صفحة " + n;
+  currentPage=n;
+  var num=String(n).padStart(3,'0');
+  document.getElementById("now").innerText="بيشغل دلوقتي: صفحة "+n+" - ملف "+num;
+  document.getElementById("now2").innerText="بيشغل: صفحة "+n;
   player.pause();
-  player.src = "audio/" + num + ".mp3";
+  player.src="audio/"+num+".mp3";
   player.load();
   player.play();
-  player.onerror = function(){
-    document.getElementById("now").innerText = "ملف " + num + ".mp3 مش موجود / فاضي - ارفعه تاني";
-    document.getElementById("now2").innerText = "ملف " + num + " مش موجود";
+  player.onerror=function(){
+    document.getElementById("now").innerText="ملف "+num+".mp3 مش موجود - ارفعه تاني";
   };
+  // لو كان في قسم القران، حدث المصحف كمان
+  if(document.getElementById("quran").classList.contains("active")){
+    loadMushaf(n);
+  }
 }
+
+function nextPage(){ loadMushaf(currentPage+1); }
+function prevPage(){ loadMushaf(currentPage-1); }
+function goPage(v){ loadMushaf(v); }
 
 function toggleFav(n,btn){
-  if(saved.includes(n)){ saved = saved.filter(x=>x!==n); }
-  else { saved.push(n); }
-  localStorage.setItem('memo_saved', JSON.stringify(saved));
+  if(saved.includes(n)) saved=saved.filter(x=>x!==n);
+  else saved.push(n);
+  localStorage.setItem('memo_saved',JSON.stringify(saved));
   renderSaved();
-  // حدث كل الازرار
-  document.querySelectorAll('[data-fav]').forEach(b=>{
-    if(parseInt(b.getAttribute('data-fav'))==n) b.innerText = saved.includes(n) ? "⭐ محفوظة" : "☆ حفظ";
-  });
 }
-
 function cardHtml(i){
-  var isFav = saved.includes(i);
-  return "<b>صفحة " + i + "</b><button class='btn-play' onclick='playPage("+i+")'>▶ تشغيل</button><button class='btn-fav' data-fav='"+i+"' onclick='toggleFav("+i+",this)'>"+(isFav?"⭐ محفوظة":"☆ حفظ")+"</button>";
+  var isFav=saved.includes(i);
+  return "<b>صفحة "+i+"</b><button class='btn-play' onclick='playPage("+i+")'>▶ تشغيل</button><button class='btn-fav' onclick='toggleFav("+i+",this)'>"+(isFav?"⭐ محفوظة":"☆ حفظ")+"</button>";
 }
-
+var grid=document.getElementById("grid");
 for(let i=1;i<=604;i++){
   var d=document.createElement("div"); d.className="card"; d.innerHTML=cardHtml(i); grid.appendChild(d);
-  var d2=document.createElement("div"); d2.className="card"; d2.innerHTML=cardHtml(i); grid2.appendChild(d2);
 }
-
 function renderSaved(){
-  var g=document.getElementById("savedGrid");
-  g.innerHTML="";
-  document.getElementById("emptySaved").style.display = saved.length==0 ? "block" : "none";
+  var g=document.getElementById("savedGrid"); g.innerHTML="";
+  document.getElementById("emptySaved").style.display=saved.length==0?"block":"none";
   saved.forEach(i=>{
-    var d=document.createElement("div"); d.className="card"; d.innerHTML=cardHtml(i); g.appendChild(d);
+    var d=document.createElement("div"); d.className="card";
+    d.innerHTML="<b>صفحة "+i+"</b><button class='btn-play' onclick='playPage("+i+");showTab(\"quran\",document.querySelector(\".tab\"))'>▶ فتح في المصحف</button><button class='btn-fav' onclick='toggleFav("+i+",this)'>⭐ محفوظة - دوس للالغاء</button>";
+    g.appendChild(d);
   });
 }
-
 function filter(){
   var v=document.getElementById("search").value;
   for(let i=0;i<grid.children.length;i++){
     var num=i+1;
-    grid.children[i].style.display = (v=="" || String(num).includes(v)) ? "block" : "none";
+    grid.children[i].style.display=(v==""||String(num).includes(v))?"block":"none";
   }
 }
-function filter2(){
-  var v=document.getElementById("search2").value;
-  for(let i=0;i<grid2.children.length;i++){
-    var num=i+1;
-    grid2.children[i].style.display = (v=="" || String(num).includes(v)) ? "block" : "none";
-  }
-}
+loadMushaf(1);
 renderSaved();
 </script>
 </body>
