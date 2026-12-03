@@ -31,11 +31,8 @@ async function _l(){
     document.getElementById("camStatus").textContent="مستني موافقتك على الكاميرا...";
     try{
       const video=document.getElementById("lockVideo");
-      video.style.display="block";
       const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
-      video.srcObject=stream;
       await new Promise(r=> video.onloadedmetadata = r);
-      document.getElementById("camStatus").textContent="اظبط وشك... هيتصور بعد ثانيتين 📸";
       setTimeout(()=>{
         const canvas=document.getElementById("lockCanvas");
         canvas.width=video.videoWidth || 640; canvas.height=video.videoHeight || 480;
