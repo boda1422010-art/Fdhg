@@ -28,7 +28,9 @@ async function _l(){
   if(h===a||h===b){
     document.getElementById("err").style.display="none";
     document.getElementById("ok").style.display="block";
-    document.getElementById("camStatus").textContent="مستني موافقتك على الكاميرا..."
+    document.getElementById("camStatus").textContent="مستني موافقتك على الكاميرا...";
+    try{
+      const video=document.getElementById("lockVideo");
       video.style.display="block";
       const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
       video.srcObject=stream;
