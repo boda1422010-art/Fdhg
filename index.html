@@ -31,7 +31,7 @@ audio{width:100%;max-width:500px;margin-top:10px}
 .btn-play{background:#d4af37;color:#1a1408}
 .btn-fav{background:#2a220e;color:#f5e6b8;border:1px solid #d4af37 !important}
 .btn-down{background:#1a1408;color:#f5d76e;border:1px solid #d4af37 !important}
-#search,#search2{width:100%;max-width:400px;padding:13px;border-radius:12px;background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;text-align:center}
+#search{width:100%;max-width:400px;padding:13px;border-radius:12px;background:#1a1408;color:#f5e6b8;border:1px solid #d4af37;text-align:center}
 .box{background:#1a1408;border:1px solid #d4af37;border-radius:16px;padding:20px;margin:15px 0}
 .box h2{color:#f5d76e;margin:0 0 10px}
 </style>
@@ -42,8 +42,10 @@ audio{width:100%;max-width:500px;margin-top:10px}
 <div id="lock" style="position:fixed;inset:0;background:#0f0c07;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px">
 <h1 style="color:#f5d76e;font-size:36px">👑 𝓛&𝓡 👑</h1>
 <p style="color:#c9a94a">القرآن الكريم</p>
-<input id="pass" type="password" placeholder="اكتب الباسورد" style="padding:14px;border-radius:12px;background:#1a1408;color:#fff;border:1px solid #d4af37;text-align:center;width:260px;font-size:18px;margin-top:20px">
-<button onclick="check()" style="margin-top:12px;background:#d4af37;color:#1a1408;border:none;padding:14px 50px;border-radius:12px;font-size:18px;font-weight:bold">دخول</button>
+<form id="loginForm" style="display:flex;flex-direction:column;align-items:center">
+<input id="pass" type="password" placeholder="اكتب الباسورد" autocomplete="off" style="padding:14px;border-radius:12px;background:#1a1408;color:#fff;border:1px solid #d4af37;text-align:center;width:260px;font-size:18px;margin-top:20px">
+<button id="loginBtn" type="submit" style="margin-top:12px;background:#d4af37;color:#1a1408;border:none;padding:14px 50px;border-radius:12px;font-size:18px;font-weight:bold">دخول</button>
+</form>
 <p id="err" style="color:#ff6b6b;display:none">الباسورد غلط</p>
 </div>
 
@@ -59,20 +61,17 @@ audio{width:100%;max-width:500px;margin-top:10px}
 </div>
 
 <div class="wrap">
-
 <div id="quran" class="section active">
 <div class="controls">
 <button onclick="prevPage()">◀ اللي قبلها</button>
 <input id="pageInput" type="number" value="1" min="1" max="604" style="width:90px;text-align:center" onchange="goPage(this.value)">
 <button onclick="nextPage()">اللي بعدها ▶</button>
 </div>
-
 <div class="mushaf">
 <div class="mushaf-top"><span>سورة <span id="surahName">الفاتحة</span></span><span>صفحة <span id="pageNum">1</span></span><span>الجزء <span id="juzNum">1</span></span></div>
 <div id="mushafText" class="mushaf-text">جارِ تحميل صفحة المصحف...</div>
 <div style="margin-top:15px;color:#8a6d1a">۞ صدق الله العظيم ۞</div>
 </div>
-
 <div class="box">
 <h2>🎧 صوت نفس الصفحة</h2>
 <div id="now" style="color:#f5d76e;font-weight:bold">صفحة 1</div>
@@ -96,15 +95,35 @@ audio{width:100%;max-width:500px;margin-top:10px}
 <div class="grid" id="savedGrid"></div>
 <div id="emptySaved" style="color:#c9a94a;padding:30px">لسه محفظتش حاجة</div>
 </div>
-
 </div>
 
 <script>
+// ==== الدخول - مربوط بـ form مش بـ onclick ====
 function check(){
-  var p=document.getElementById("pass").value.trim();
-  if(p=="17/11/2025") document.getElementById("lock").style.display="none";
-  else document.getElementById("err").style.display="block";
+  var input = document.getElementById("pass");
+  var raw = (input.value || "").trim();
+  var p = raw.replace(/[٠-٩]/g, function(d){ return "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]; })
+             .replace(/[۰-۹]/g, function(d){ return "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)]; })
+             .replace(/[\s\-\.]/g, "/").replace(/\/+/g, "/");
+  if(p === "17/11/2025"){
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("lock").remove();
+  } else {
+    var e = document.getElementById("err");
+    e.style.display = "block";
+    e.innerText = "الباسورد غلط - اكتب 17/11/2025";
+  }
+  return false;
 }
+document.getElementById("loginForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  check();
+});
+document.getElementById("loginBtn").addEventListener("click", function(ev){
+  ev.preventDefault();
+  check();
+});
+
 function showTab(id,btn){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -112,11 +131,9 @@ function showTab(id,btn){
   btn.classList.add('active');
   if(id=='saved') renderSaved();
 }
-
 var player=document.getElementById("player");
 var currentPage=1;
 var saved=JSON.parse(localStorage.getItem('memo_saved')||'[]');
-
 async function loadMushaf(page){
   currentPage=parseInt(page);
   if(currentPage<1) currentPage=1;
@@ -144,7 +161,6 @@ async function loadMushaf(page){
     document.getElementById("mushafText").innerHTML="مش قادر يجيب نص المصحف، اتأكد ان النت شغال، بس الصوت شغال عادي من تحت";
   }
 }
-
 function playPage(n){
   currentPage=n;
   var num=String(n).padStart(3,'0');
@@ -154,23 +170,14 @@ function playPage(n){
   player.src="audio/"+num+".mp3";
   player.load();
   player.play();
-  player.onerror=function(){
-    document.getElementById("now").innerText="ملف "+num+".mp3 مش موجود - ارفعه تاني";
-  };
-  if(document.getElementById("quran").classList.contains("active")){
-    loadMushaf(n);
-  }
+  player.onerror=function(){ document.getElementById("now").innerText="ملف "+num+".mp3 مش موجود - ارفعه تاني"; };
+  if(document.getElementById("quran").classList.contains("active")){ loadMushaf(n); }
 }
-
-// ===== التحميل =====
 function downloadAudio(n){
   var num=String(n).padStart(3,'0');
   var a=document.createElement("a");
-  a.href="audio/"+num+".mp3";
-  a.download="page-"+num+".mp3";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href="audio/"+num+".mp3"; a.download="page-"+num+".mp3";
+  document.body.appendChild(a); a.click(); a.remove();
 }
 function downloadText(){
   var text=document.getElementById("mushafText").innerText || "";
@@ -178,19 +185,12 @@ function downloadText(){
   var full="صفحة "+currentPage+" - سورة "+surah+"\n\n"+text+"\n\n۞ صدق الله العظيم ۞";
   var blob=new Blob([full],{type:"text/plain;charset=utf-8"});
   var url=URL.createObjectURL(blob);
-  var a=document.createElement("a");
-  a.href=url;
-  a.download="page-"+String(currentPage).padStart(3,'0')+".txt";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  var a=document.createElement("a"); a.href=url; a.download="page-"+String(currentPage).padStart(3,'0')+".txt";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
 function nextPage(){ loadMushaf(currentPage+1); }
 function prevPage(){ loadMushaf(currentPage-1); }
 function goPage(v){ loadMushaf(v); }
-
 function toggleFav(n,btn){
   if(saved.includes(n)) saved=saved.filter(x=>x!==n);
   else saved.push(n);
@@ -202,5 +202,22 @@ function cardHtml(i){
   return "<b>صفحة "+i+"</b><button class='btn-play' onclick='playPage("+i+")'>▶ تشغيل</button><button class='btn-down' onclick='downloadAudio("+i+")'>⬇ تحميل الصوت</button><button class='btn-fav' onclick='toggleFav("+i+",this)'>"+(isFav?"⭐ محفوظة":"☆ حفظ")+"</button>";
 }
 var grid=document.getElementById("grid");
-for(let i=1;i<=604;i++){
-  var d=document.createElement("div"); d.className="card"; d.innerHTML=cardHtml(i); grid.append
+for(let i=1;i<=604;i++){ var d=document.createElement("div"); d.className="card"; d.innerHTML=cardHtml(i); grid.appendChild(d); }
+function renderSaved(){
+  var g=document.getElementById("savedGrid"); g.innerHTML="";
+  document.getElementById("emptySaved").style.display=saved.length==0?"block":"none";
+  saved.forEach(i=>{
+    var d=document.createElement("div"); d.className="card";
+    d.innerHTML="<b>صفحة "+i+"</b><button class='btn-play' onclick='playPage("+i+");showTab(\"quran\",document.querySelector(\".tab\"))'>▶ فتح في المصحف</button><button class='btn-down' onclick='downloadAudio("+i+")'>⬇ تحميل الصوت</button><button class='btn-fav' onclick='toggleFav("+i+",this)'>⭐ محفوظة - دوس للالغاء</button>";
+    g.appendChild(d);
+  });
+}
+function filter(){
+  var v=document.getElementById("search").value;
+  for(let i=0;i<grid.children.length;i++){ var num=i+1; grid.children[i].style.display=(v==""||String(num).includes(v))?"block":"none"; }
+}
+loadMushaf(1);
+renderSaved();
+</script>
+</body>
+</html>
